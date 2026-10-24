@@ -308,7 +308,7 @@ function App() {
   }
   const handleFileSelect = async (file: File, acknowledgeInjection = false) => {
     if (uploadInProgressRef.current) return
-    if (!/\\.(pdf|txt)$/i.test(file.name)) {
+    if (!/\.(pdf|txt)$/i.test(file.name)) {
       setFeedback({
         type: 'error',
         title: 'Unsupported file type',
