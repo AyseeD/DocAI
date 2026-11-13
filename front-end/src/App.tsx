@@ -6,7 +6,7 @@ import Sidebar from './components/Sidebar/Sidebar'
 import ChatInput from './components/Chat/ChatInput'
 import ChatWindow from './components/Chat/ChatWindow'
 import HomeWorkspace from './components/Home/HomeWorkspace'
-import { loadMockState, saveMockState } from './data/mockStorage'
+import { loadChatHistory, saveChatHistory } from './data/chatStorage'
 import {
   getDocuments,
   getRetainedDocumentIds,
@@ -31,7 +31,7 @@ type Feedback = {
 }
 type ResponsePhase = 'loading' | 'streaming'
 function App() {
-  const [initialState] = useState(loadMockState)
+  const [initialMessages] = useState(loadChatHistory)
   const [documents, setDocuments] = useState<DocumentSummary[]>([])
   const [isDocumentsLoading, setIsDocumentsLoading] = useState(true)
   const [isTrashOpen, setIsTrashOpen] = useState(false)
@@ -51,7 +51,7 @@ function App() {
     useState<string | null>(null)
   const [messagesByDocument, setMessagesByDocument] = useState<
     Record<string, ChatMessage[]>
-  >(initialState.messagesByDocument)
+  >(initialMessages)
   const [isUploading, setIsUploading] = useState(false)
   const [pendingUpload, setPendingUpload] = useState<File | null>(null)
   const [retryingDocumentId, setRetryingDocumentId] =
@@ -91,11 +91,7 @@ function App() {
   const selectedDocumentIdRef = useRef<string | null>(null)
   // Sohbet geçmişini yerel olarak sakla.
   useEffect(() => {
-    saveMockState({
-      documents: [],
-      selectedDocumentId: null,
-      messagesByDocument,
-    })
+    saveChatHistory(messagesByDocument)
   }, [messagesByDocument])
   // Uygulama açıldığında backend'deki belgeleri getir.
   useEffect(() => {
